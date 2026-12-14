@@ -1,0 +1,110 @@
+{
+  "projectSlug": "demo-smoke-test",
+  "title": "Fixing Retrieval Precision Before Scaling Frontier LLMs",
+  "subtitle": "Q4 Architecture Budget Review",
+  "language": "en",
+  "strategy": {
+    "audience": "VP of Engineering and Product Platform Leads",
+    "objective": "Approve a 6-week retrieval evaluation sprint before expanding model inference budget",
+    "keyMessage": "Fixing retrieval precision doubles answer accuracy at one-third the cost of upgrading to frontier LLMs",
+    "context": "15-minute Q4 architecture budget review"
+  },
+  "narrativeArc": "Hook -> Context -> Conflict -> Insight -> Resolution -> Takeaway",
+  "slides": [
+    {
+      "slideNumber": 1,
+      "part": "PART 1 — HOOK",
+      "headline": "Spending 3x more on frontier models cannot fix answers grounded in broken retrieval chunks",
+      "keyTakeaway": "Retrieval quality caps downstream LLM accuracy regardless of model tier.",
+      "onSlideCopy": [
+        "Frontier model upgrades lifted accuracy by only 4 points on internal evals.",
+        "71% of failed answers traced back to missing or truncated source passages."
+      ],
+      "speakerNotes": "Open by contrasting the proposed model-tier upgrade against our internal failure audit. Even the strongest reasoning model cannot synthesize facts that never entered its context window.",
+      "factTags": [
+        {
+          "claim": "71% of failed answers traced back to missing or truncated source passages",
+          "tag": "VERIFIED",
+          "source": "Q3 Support QA Failure Audit (n=400)"
+        }
+      ],
+      "visualRefId": "slide-01-hero"
+    },
+    {
+      "slideNumber": 2,
+      "part": "PART 2 — INSIGHT",
+      "headline": "Decoupling semantic chunking from hybrid reranking removes the dominant retrieval bottleneck",
+      "keyTakeaway": "Clean chunk boundaries paired with hybrid reranking fix both recall and token bloat.",
+      "onSlideCopy": [
+        "Structure-aware chunking preserves table headers alongside numeric rows.",
+        "BM25 plus dense hybrid scoring lifts top-3 recall before LLM synthesis.",
+        "Cross-encoder reranking prunes noisy context and trims prompt tokens."
+      ],
+      "speakerNotes": "Walk left to right through the decoupled ingestion and query stages. Highlight that reranking runs in under 45ms on existing CPU nodes.",
+      "factTags": [
+        {
+          "claim": "Hybrid scoring plus reranking lifts top-3 recall",
+          "tag": "HYPOTHESIS",
+          "source": "Prototype benchmark on 200 golden queries"
+        }
+      ],
+      "visualRefId": "slide-02-pipeline"
+    },
+    {
+      "slideNumber": 3,
+      "part": "PART 3 — CONFLICT",
+      "headline": "On-premise GPU expansion stalls unless corpus indexing eliminates duplicate policy versions",
+      "keyTakeaway": "Hardware scaling amplifies stale data unless corpus deduplication comes first.",
+      "onSlideCopy": [
+        "Legacy regional mirrors inject conflicting policy drafts into top-k results.",
+        "Deduplicating canonical versions resolves 34% of contradictory citations."
+      ],
+      "speakerNotes": "Connect physical infrastructure spending directly to corpus hygiene. Adding GPUs accelerates retrieval of stale documents unless version governance runs first.",
+      "factTags": [
+        {
+          "claim": "Deduplicating canonical versions resolves 34% of contradictory citations",
+          "tag": "VERIFIED",
+          "source": "Corpus Audit Report Oct 2026"
+        }
+      ],
+      "visualRefId": "slide-03-datacenter"
+    },
+    {
+      "slideNumber": 4,
+      "part": "PART 4 — EVIDENCE",
+      "headline": "Staging telemetry exposes a 900ms tail spike concentrated in unindexed metadata filters",
+      "keyTakeaway": "Pre-filtering tenant shards removes the primary p99 latency bottleneck.",
+      "onSlideCopy": [
+        "p99 latency jumps from 140ms to 900ms when tenant ACL filters scan full shards."
+      ],
+      "speakerNotes": "Point to the staging latency breakdown captured during Tuesday's load test. Pre-filtering tenant partitions eliminates the tail spike completely.",
+      "factTags": [
+        {
+          "claim": "p99 latency jumps from 140ms to 900ms under full-shard ACL scans",
+          "tag": "VERIFIED",
+          "source": "Staging Grafana Latency Panel"
+        }
+      ],
+      "visualRefId": "slide-04-dashboard"
+    },
+    {
+      "slideNumber": 5,
+      "part": "PART 5 — TAKEAWAY",
+      "headline": "Approving a 6-week retrieval sprint doubles answer precision while cutting token spend by 40%",
+      "keyTakeaway": "Reallocate two platform engineers now and gate LLM upgrades behind retrieval evals.",
+      "onSlideCopy": [
+        "Reallocate two platform engineers for six weeks starting Monday.",
+        "Gate any frontier model upgrade behind 85% top-3 retrieval precision."
+      ],
+      "speakerNotes": "Close with the concrete staffing and gating decision. Show the team sprint roadmap photographed during last week's architecture workshop.",
+      "factTags": [
+        {
+          "claim": "Six-week retrieval sprint cuts token spend by 40%",
+          "tag": "HYPOTHESIS",
+          "source": "Platform cost model estimate"
+        }
+      ],
+      "visualRefId": "slide-05-workshop"
+    }
+  ]
+}

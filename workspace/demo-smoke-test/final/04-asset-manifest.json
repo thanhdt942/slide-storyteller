@@ -1,0 +1,67 @@
+{
+  "projectSlug": "demo-smoke-test",
+  "styleLockFile": "assets/art-direction.md",
+  "generatedAt": "2026-12-14T15:44:26.986Z",
+  "summary": {
+    "total": 5,
+    "ready": 1,
+    "needsUserAction": 2,
+    "pending": 2
+  },
+  "items": [
+    {
+      "id": "slide-01-hero",
+      "slideNumber": 1,
+      "route": "AI_GENERATE",
+      "status": "APPROVED",
+      "purpose": "Anchor the opening thesis visually with an editorial precision metaphor",
+      "description": "Glass optical prism aligning fragmented slate blocks into one crisp cobalt beam",
+      "aspectRatio": "16:9",
+      "aiPrompt": "Minimalist glass optical prism refracting scattered slate fragments into a single crisp cobalt beam on a clean matte off-white canvas"
+    },
+    {
+      "id": "slide-02-pipeline",
+      "slideNumber": 2,
+      "route": "DATA_DIAGRAM",
+      "status": "APPROVED",
+      "purpose": "Clarify the decoupled semantic chunking and hybrid reranking data flow",
+      "description": "Left-to-right RAG retrieval pipeline showing semantic chunking, BM25 + vector hybrid search, and cross-encoder reranker",
+      "aspectRatio": "16:9",
+      "targetFile": "assets/slide-02-diagram.mmd",
+      "mermaidCode": "flowchart LR\n  A[Source Docs] --> B[Structure-Aware Chunker]\n  B --> C[Hybrid BM25 + Vector Index]\n  C --> D[Cross-Encoder Reranker]\n  D --> E[Grounded LLM Synthesis]"
+    },
+    {
+      "id": "slide-03-datacenter",
+      "slideNumber": 3,
+      "route": "USER_REQUEST",
+      "status": "NEEDS_USER_ACTION",
+      "purpose": "Ground the hardware-vs-data-hygiene tension in real server infrastructure",
+      "description": "Clean wide-angle photograph of modern enterprise server racks",
+      "aspectRatio": "16:9",
+      "targetFile": "assets/slide-03-user.png",
+      "searchQuery": "modern enterprise datacenter server corridor wide shot",
+      "fallbackReason": "Blocked watermarked stock domain: https://media.gettyimages.com/id/999/datacenter.jpg"
+    },
+    {
+      "id": "slide-04-dashboard",
+      "slideNumber": 4,
+      "route": "USER_REQUEST",
+      "status": "NEEDS_USER_ACTION",
+      "purpose": "Prove the 900ms staging p99 latency spike argued on Slide 4",
+      "description": "16:9 screenshot of staging Grafana latency panel under load with tenant IDs blurred",
+      "aspectRatio": "16:9",
+      "targetFile": "assets/slide-04-user.png",
+      "searchQuery": "Staging Grafana -> Retrieval Cluster -> p99 Latency by ACL Filter"
+    },
+    {
+      "id": "slide-05-workshop",
+      "slideNumber": 5,
+      "route": "USER_REQUEST",
+      "status": "READY",
+      "purpose": "Show team alignment from the architecture sprint workshop",
+      "description": "Pre-supplied photo of the finalized 6-week retrieval sprint plan",
+      "aspectRatio": "16:9",
+      "targetFile": "assets/slide-05-user.png"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+flowchart LR
+  A[Source Docs] --> B[Structure-Aware Chunker]
+  B --> C[Hybrid BM25 + Vector Index]
+  C --> D[Cross-Encoder Reranker]
+  D --> E[Grounded LLM Synthesis]

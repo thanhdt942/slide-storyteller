@@ -1,0 +1,25 @@
+{
+  "projectSlug": "demo-smoke-test",
+  "topic": "Fixing Retrieval Precision Before Scaling Frontier LLMs",
+  "language": "en",
+  "state": "FINALIZE",
+  "iterationCount": 3,
+  "lenses": [
+    "BUSINESS_STRATEGY",
+    "RESEARCH_TECH"
+  ],
+  "strategy": {
+    "audience": "VP of Engineering and Product Platform Leads",
+    "objective": "Approve a 6-week retrieval evaluation sprint before expanding model inference budget",
+    "keyMessage": "Fixing retrieval precision doubles answer accuracy at one-third the cost of upgrading to frontier LLMs",
+    "context": "15-minute Q4 architecture budget review"
+  },
+  "chosenMeceAxis": "RAG Failure Modes by Pipeline Stage (Ingestion, Retrieval, Grounding, Evaluation)",
+  "narrativeArc": "Hook -> Context -> Conflict -> Insight -> Resolution -> Takeaway",
+  "selectedAngles": [
+    "03 The Hidden Problem",
+    "05 The Data",
+    "06 The Debate"
+  ],
+  "updatedAt": "2026-12-14T15:30:00.000Z"
+}
